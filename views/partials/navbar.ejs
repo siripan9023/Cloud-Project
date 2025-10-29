@@ -1,0 +1,75 @@
+<!-- Navbar -->
+<nav class="bg-white shadow-md sticky top-0 z-50">
+  <div class="container mx-auto px-4">
+    <div class="flex justify-between items-center py-4">
+      
+      <!-- Logo -->
+      <a href="/" class="text-2xl font-bold text-gray-800 hover:text-orange-500 transition-colors">
+        🎵 SoundSpace
+      </a>
+
+      <!-- Primary Nav -->
+      <div class="hidden md:flex items-center space-x-8">
+        <a href="/" class="text-gray-600 hover:text-orange-500 transition-colors">Home</a>
+        <a href="/songs" class="text-gray-600 hover:text-orange-500 transition-colors">Songs</a>
+      </div>
+
+      <!-- Secondary Nav -->
+      <div class="flex items-center space-x-4">
+        <% if (user) { %>
+          <div class="relative">
+            <button id="user-menu-button" class="flex items-center justify-between min-w-[160px] space-x-2 border border-orange-500 text-orange-500 font-semibold px-4 py-2 rounded-md hover:bg-orange-50 transition-colors">
+              <span><%= user.username %></span>
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+            </button>
+
+            <div id="user-menu" class="hidden absolute right-0 mt-2 w-56 bg-white rounded-md shadow-lg py-1 z-50">
+              <a href="/my-songs" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">My Songs</a>
+              <a href="/upload" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Upload Song</a>
+              <a href="/manage-songs" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Manage Songs</a>
+               <a href="/profile/edit" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Profile</a>
+              
+              <!-- === Link to Admin Panel === -->
+              <% if (user.role === 'admin') { %>
+                <div class="border-t my-1"></div>
+                <a href="/admin/dashboard" class="block px-4 py-2 text-sm text-blue-600 font-semibold hover:bg-gray-100">Admin Panel</a>
+              <% } %>
+              
+              <div class="border-t my-1"></div>
+              <a href="/logout" class="block px-4 py-2 text-sm text-red-600 font-semibold hover:bg-gray-100">Logout</a>
+            </div>
+          </div>
+        <% } else { %>
+          <a href="/login" class="text-gray-600 hover:text-orange-500 transition-colors">Login</a>
+          <a href="/register" class="bg-orange-500 text-white font-semibold px-4 py-2 rounded-md hover:bg-orange-600 transition-colors shadow-sm">
+            Register
+          </a>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- JS for dropdown -->
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const userMenuButton = document.getElementById('user-menu-button');
+    const userMenu = document.getElementById('user-menu');
+    const arrowIcon = userMenuButton ? userMenuButton.querySelector('svg') : null;
+
+    if (userMenuButton) {
+      userMenuButton.addEventListener('click', (event) => {
+        event.stopPropagation();
+        userMenu.classList.toggle('hidden');
+        arrowIcon.classList.toggle('rotate-180');
+      });
+      window.addEventListener('click', (event) => {
+        if (userMenu && !userMenu.classList.contains('hidden')) {
+          userMenu.classList.add('hidden');
+          arrowIcon.classList.remove('rotate-180');
+        }
+      });
+    }
+  });
+</script>
+

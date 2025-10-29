@@ -1,0 +1,58 @@
+<%- include('../partials/header') %>
+
+<div class="container mx-auto px-4 py-8">
+  <div class="max-w-4xl mx-auto">
+    <div class="flex items-center justify-between mb-6">
+      <h1 class="text-3xl font-bold text-gray-800">My Purchased Songs</h1>
+      <span class="text-gray-500"><%= songs.length %> Songs</span>
+    </div>
+    
+    <div class="space-y-4">
+      
+      <% if (songs && songs.length > 0) { %>
+        <% songs.forEach(song => { %>
+          <!-- Purchased Song Item Card -->
+          <div class="bg-white p-4 rounded-lg shadow-md flex items-center space-x-4 hover:shadow-lg transition-shadow duration-300">
+            
+            <img 
+              src="<%= song.cover_art_path %>" 
+              onerror="this.onerror=null;this.src='https://placehold.co/80x80/f97316/ffffff?text=🎵';"
+              alt="Album Art for <%= song.title %>" 
+              class="w-20 h-20 rounded-md object-cover bg-gray-200"
+            >
+            
+            <div class="flex-grow">
+              <h2 class="text-lg font-bold text-gray-800"><%= song.title %></h2>
+              <p class="text-sm text-gray-500">By <%= song.artist.username %></p>
+              <div class="mt-1">
+                <span class="bg-orange-100 text-orange-700 text-xs font-semibold px-2 py-1 rounded-full"><%= song.genre %></span>
+              </div>
+            </div>
+            
+            <div class="flex items-center space-x-4">
+              <!-- Download Button -->
+              <a 
+                href="/download/<%= song._id %>" 
+                class="bg-orange-500 text-white font-semibold px-4 py-2 rounded-md hover:bg-orange-600 transition-colors shadow-sm flex items-center space-x-2"
+                title="Download <%= song.title %>"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
+                <span>Download</span>
+              </a>
+            </div>
+          </div>
+        <% }) %>
+      <% } else { %>
+        <div class="bg-white p-8 rounded-lg shadow-md text-center">
+          <h2 class="text-2xl font-bold mb-2">You haven't purchased any songs yet.</h2>
+          <p class="text-gray-500 mb-4">Songs you buy will appear here.</p>
+          <a href="/songs" class="bg-orange-500 text-white font-bold px-6 py-2 rounded-full hover:bg-orange-600 transition-colors">Browse Songs for Sale</a>
+        </div>
+      <% } %>
+
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>
+

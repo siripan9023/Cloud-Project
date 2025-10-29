@@ -1,0 +1,78 @@
+<%- include('../partials/header') %>
+
+<main class="container mx-auto px-4 py-12">
+  <div class="max-w-2xl mx-auto bg-white p-8 rounded-lg shadow-md">
+    <h1 class="text-3xl font-bold text-gray-800 mb-6">Edit Song</h1>
+    
+    <form action="/songs/edit/<%= song._id %>" method="POST">
+      <div class="mb-4">
+        <label for="title" class="block text-gray-700 font-semibold mb-2">Song Title</label>
+        <input 
+          type="text" 
+          id="title" 
+          name="title"
+          value="<%= song.title %>"
+          required
+          class="w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-orange-500"
+        >
+      </div>
+
+      <!-- === Genre Input === -->
+      <div class="mb-4">
+        <label for="genre" class="block text-gray-700 font-semibold mb-2">Genre</label>
+        <select 
+          id="genre" 
+          name="genre"
+          required
+          class="w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-orange-500 bg-white"
+        >
+          <!-- The genres variable is now globally available -->
+          <% genres.forEach(g => { %>
+            <option value="<%= g %>" <%= song.genre === g ? 'selected' : '' %>><%= g %></option>
+          <% }) %>
+        </select>
+      </div>
+      
+      <!-- === Price Input === -->
+      <div class="mb-4">
+        <label for="price" class="block text-gray-700 font-semibold mb-2">Price (THB)</label>
+        <input 
+          type="number" 
+          id="price" 
+          name="price"
+          required
+          min="0.00"
+          step="1.00"
+          value="<%= song.price %>"
+          class="w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-orange-500"
+        >
+      </div>
+
+      <!-- === Description Textarea === -->
+      <div class="mb-4">
+        <label for="description" class="block text-gray-700 font-semibold mb-2">Description</label>
+        <textarea 
+          id="description" 
+          name="description"
+          rows="4"
+          class="w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-orange-500"
+          placeholder="Tell us a little bit about your song..."
+        ><%= song.description %></textarea>
+      </div>
+
+      <div class="flex items-center space-x-4 mt-6">
+        <button 
+          type="submit"
+          class="w-full bg-orange-500 text-white font-bold py-3 px-4 rounded-md hover:bg-orange-600 transition-colors"
+        >
+          Save Changes
+        </button>
+        <a href="/manage-songs" class="w-full text-center bg-gray-200 text-gray-800 font-bold py-3 px-4 rounded-md hover:bg-gray-300 transition-colors">
+          Cancel
+        </a>
+      </div>
+    </form>
+  </div>
+</main>
+
+<%- include('../partials/footer') %>

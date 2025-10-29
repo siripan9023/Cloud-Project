@@ -1,0 +1,35 @@
+<%# Success Message (Green) %>
+<% if (success_msg && success_msg.length > 0) { %>
+  <div id="flash-message" class="fixed top-24 right-8 bg-emerald-500 text-white p-4 rounded-lg shadow-lg z-50" role="alert">
+    <p class="font-bold">Success!</p>
+    <p><%= success_msg %></p>
+  </div>
+<% } %>
+
+<%# Error Message (Red) %>
+<% if (error_msg && error_msg.length > 0) { %>
+  <div id="flash-message" class="fixed top-24 right-8 bg-rose-500 text-white p-4 rounded-lg shadow-lg z-50" role="alert">
+    <p class="font-bold">Error!</p>
+    <p><%= error_msg %></p>
+  </div>
+<% } %>
+
+<%# Info Message (Blue) - NEW %>
+<% if (info_msg && info_msg.length > 0) { %>
+  <div id="flash-message" class="fixed top-24 right-8 bg-sky-500 text-white p-4 rounded-lg shadow-lg z-50" role="alert">
+    <p class="font-bold">Heads up!</p>
+    <p><%= info_msg %></p>
+  </div>
+<% } %>
+
+<!-- Script to make the flash message disappear after 3 seconds -->
+<script>
+  const flashMessage = document.getElementById('flash-message');
+  if (flashMessage) {
+    setTimeout(() => {
+      flashMessage.style.transition = 'opacity 0.5s ease';
+      flashMessage.style.opacity = '0';
+      setTimeout(() => flashMessage.remove(), 500);
+    }, 3000);
+  }
+</script>
